@@ -1,0 +1,6 @@
+Ce programme installe un pilote non officiel pour la Brother MFC-6890CDW de votre réseau. Il n'est ni réalisé ni pris en charge par Brother.
+
+Imprimante : couleur et noir et blanc, recto verso, sans marges, papier photo et enveloppes, deux bacs.
+Scanner : vitre et chargeur de documents, dans Transfert d'images, Aperçu et les autres apps du Mac.
+
+L'imprimante est détectée automatiquement. Elle peut être éteinte pendant l'installation.

@@ -1,0 +1,25 @@
+// Generated: engine key, PWG media name, size in 1/100 mm, printable pixels at 600 dpi, borderless pixels (0 = not available)
+struct Paper { let key: String, pwg: String, w: Int, h: Int, pw: Int, ph: Int, bw: Int, bh: Int }
+let papers: [Paper] = [
+    Paper(key: "A4", pwg: "iso_a4_210x297mm", w: 21000, h: 29700, pw: 4808, ph: 6867, bw: 5075, bh: 7182),
+    Paper(key: "A3", pwg: "iso_a3_297x420mm", w: 29700, h: 42000, pw: 6867, ph: 9775, bw: 7133, bh: 10090),
+    Paper(key: "A5", pwg: "iso_a5_148x210mm", w: 14800, h: 21000, pw: 3350, ph: 4808, bw: 0, bh: 0),
+    Paper(key: "A6", pwg: "iso_a6_105x148mm", w: 10500, h: 14800, pw: 2325, ph: 3350, bw: 2608, bh: 3688),
+    Paper(key: "Letter", pwg: "na_letter_8.5x11in", w: 21590, h: 27940, pw: 4950, ph: 6450, bw: 5166, bh: 6686),
+    Paper(key: "Legal", pwg: "na_legal_8.5x14in", w: 21590, h: 35560, pw: 4950, ph: 8250, bw: 0, bh: 0),
+    Paper(key: "Executive", pwg: "na_executive_7.25x10.5in", w: 18415, h: 26670, pw: 4200, ph: 6150, bw: 0, bh: 0),
+    Paper(key: "Tabloid", pwg: "na_ledger_11x17in", w: 27940, h: 43180, pw: 6450, ph: 10050, bw: 6716, bh: 10380),
+    Paper(key: "B4", pwg: "jis_b4_257x364mm", w: 25700, h: 36400, pw: 5925, ph: 8450, bw: 6192, bh: 8765),
+    Paper(key: "B5", pwg: "jis_b5_182x257mm", w: 18200, h: 25700, pw: 4150, ph: 5925, bw: 0, bh: 0),
+    Paper(key: "4x6", pwg: "na_index-4x6_4x6in", w: 10160, h: 15240, pw: 2250, ph: 3450, bw: 2517, bh: 3775),
+    Paper(key: "5x7", pwg: "na_5x7_5x7in", w: 12700, h: 17780, pw: 2842, ph: 4058, bw: 3116, bh: 4384),
+    Paper(key: "5x8", pwg: "na_index-5x8_5x8in", w: 12700, h: 20320, pw: 2850, ph: 4650, bw: 3116, bh: 4986),
+    Paper(key: "3.5x5", pwg: "oe_photo-l_3.5x5in", w: 8890, h: 12700, pw: 1950, ph: 2850, bw: 2225, bh: 3178),
+    Paper(key: "Postcard", pwg: "jpn_hagaki_100x148mm", w: 10000, h: 14800, pw: 2217, ph: 3342, bw: 2475, bh: 3651),
+    Paper(key: "DoublePostcardRotated", pwg: "jpn_oufuku_148x200mm", w: 14800, h: 20000, pw: 3350, ph: 4575, bw: 0, bh: 0),
+    Paper(key: "EnvC5", pwg: "iso_c5_162x229mm", w: 16200, h: 22900, pw: 3675, ph: 4558, bw: 0, bh: 0),
+    Paper(key: "EnvDL", pwg: "iso_dl_110x220mm", w: 11000, h: 22000, pw: 2450, ph: 4350, bw: 0, bh: 0),
+    Paper(key: "Env10", pwg: "na_number-10_4.125x9.5in", w: 10478, h: 24130, pw: 2325, ph: 4850, bw: 0, bh: 0),
+    Paper(key: "EnvMonarch", pwg: "na_monarch_3.875x7.5in", w: 9843, h: 19050, pw: 2175, ph: 3650, bw: 0, bh: 0),
+    Paper(key: "EnvYou4", pwg: "jpn_you4_105x235mm", w: 10500, h: 23500, pw: 2333, ph: 4700, bw: 0, bh: 0),
+]

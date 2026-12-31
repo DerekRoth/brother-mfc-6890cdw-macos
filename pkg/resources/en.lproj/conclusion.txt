@@ -1,0 +1,3 @@
+The printer "Brother MFC-6890CDW" is ready in the print dialog, and the scanner appears in Image Capture.
+
+To remove the driver, open /Library/Printers/MFC6890/Uninstall.command.

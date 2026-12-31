@@ -1,0 +1,6 @@
+This installs an unofficial driver for the Brother MFC-6890CDW on your network. It is not made or supported by Brother.
+
+Printer: colour and black-and-white, two-sided, borderless, photo paper and envelopes, both trays.
+Scanner: glass and document feeder, in Image Capture, Preview and other Mac apps.
+
+The printer is found automatically. It can be switched off during installation.

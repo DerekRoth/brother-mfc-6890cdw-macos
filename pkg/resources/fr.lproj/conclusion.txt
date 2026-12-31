@@ -1,0 +1,3 @@
+L'imprimante « Brother MFC-6890CDW » est disponible dans la fenêtre d'impression et le scanner apparaît dans Transfert d'images.
+
+Pour supprimer le pilote, ouvrez /Library/Printers/MFC6890/Uninstall.command.
