@@ -47,3 +47,7 @@ Signing and notarization (needs a paid Apple Developer account) are described in
 original filter; `src/ink.inc` is calibrated from measurements of that filter's output.
 
 Not affiliated with or endorsed by Brother. Written with the help of Claude.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
