@@ -1,3 +1,5 @@
-The printer "Brother MFC-6890CDW" is ready in the print dialog, and the scanner appears in Image Capture.
+To add the printer, switch it on, then open System Settings > Printers & Scanners, click Add Printer and choose "Brother MFC-6890CDW" (Use: AirPrint). If it was already added by an earlier version of this driver, there is nothing to do.
+
+The scanner appears in Image Capture while the device is switched on.
 
 To remove the driver, open /Library/Printers/MFC6890/Uninstall.command.

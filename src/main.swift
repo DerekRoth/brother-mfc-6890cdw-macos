@@ -6,7 +6,7 @@ setvbuf(stdout, nil, _IOLBF, 0)
 signal(SIGPIPE, SIG_IGN)
 func log(_ s: String) { NSLog("%@", s) }
 
-var port: UInt16 = 8289, scannerPort: UInt16 = 54921, fixedHost: String?, advertise = true
+var port: UInt16 = 8289, scannerPort: UInt16 = 54921, fixedHost: String?, advertise = true, pollEvery = 30.0
 /// Stable identity for this Mac's virtual device, derived from the hardware UUID (not the UUID itself).
 let uuid: String = {
     var id = [UInt8](repeating: 0, count: 16), t = timespec(tv_sec: 5, tv_nsec: 0); gethostuuid(&id, &t)
@@ -16,15 +16,20 @@ let uuid: String = {
     o[6] = o[6] & 0x0f | 0x80; o[8] = o[8] & 0x3f | 0x80
     return UUID(uuid: (o[0],o[1],o[2],o[3],o[4],o[5],o[6],o[7],o[8],o[9],o[10],o[11],o[12],o[13],o[14],o[15])).uuidString.lowercased()
 }()
-let deviceName = "Brother MFC-6890CDW"
+var deviceName = "Brother MFC-6890CDW"
 var args = Array(CommandLine.arguments.dropFirst())
 while !args.isEmpty {
     let k = args.removeFirst()
     if k == "--no-advertise" { advertise = false; continue }
-    guard !args.isEmpty else { print("usage: mfc6890d [--host printer] [--port n] [--printer-port n] [--scanner-port n] [--no-advertise]"); exit(2) }
+    if k == "--uri" {       // the address of the print queue, for the install script
+        print("dnssd://\(deviceName.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(CharacterSet(charactersIn: "-"))) ?? "")._ipp._tcp.local./?uuid=\(uuid)"); exit(0)
+    }
+    guard !args.isEmpty else { print("usage: mfc6890d [--host printer] [--port n] [--printer-port n] [--scanner-port n] [--name s] [--poll seconds] [--no-advertise] [--uri]"); exit(2) }
     let v = args.removeFirst()
     switch k {
     case "--host": fixedHost = v
+    case "--name": deviceName = v
+    case "--poll": pollEvery = Double(v) ?? pollEvery
     case "--port": port = UInt16(v) ?? port
     case "--printer-port": printerPort = UInt16(v) ?? printerPort
     case "--scanner-port": scannerPort = UInt16(v) ?? scannerPort
@@ -71,9 +76,26 @@ func register(_ type: String, _ kv: [String]) {
 }
 Device.shared.start(fixedHost)
 Thread.detachNewThread(printWorker)
-if advertise {
+/// The printer and scanner are announced to this Mac only while the real device answers. macOS shows a Bonjour
+/// printer as offline when its announcement is gone, so this is what makes the queue go offline and come back.
+func followPresence() {
+    var misses = 0
+    while true {
+        if Device.shared.reachable() {
+            misses = 0
+            if refs.isEmpty { announce(); log("printer is reachable") }
+        } else {
+            misses += 1
+            if misses >= 2, !refs.isEmpty { refs.forEach { DNSServiceRefDeallocate($0) }; refs = []; log("printer is off or not reachable") }
+        }
+        Thread.sleep(forTimeInterval: misses == 0 ? pollEvery : min(pollEvery, 5))
+    }
+}
+func announce() {
+    register("_ipp._tcp,_universal", ["txtvers=1", "qtotal=1", "rp=ipp/print", "ty=\(deviceName)", "product=(\(deviceName))", "note=", "usb_MFG=Brother", "usb_MDL=MFC-6890CDW", "pdl=\(formats.joined(separator: ","))", "URF=\(urf.joined(separator: ","))", "Color=T", "Duplex=T", "Scan=T", "PaperMax=tabloid-A3", "kind=document,envelope,photo", "UUID=\(uuid)"])
     register("_uscan._tcp", ["txtvers=1", "ty=\(deviceName)", "note=", "rs=eSCL", "vers=2.63", "pdl=image/jpeg", "cs=color,grayscale", "is=platen,adf", "duplex=F", "UUID=\(uuid)", "mdl=MFC-6890CDW", "mfg=Brother"])
 }
+if advertise { Thread.detachNewThread(followPresence) }
 log("ready on localhost:\(port)" + (fixedHost.map { ", printer at \($0)" } ?? ", looking for the printer"))
 for fd in fds {
     Thread.detachNewThread {

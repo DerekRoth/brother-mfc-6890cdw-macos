@@ -23,7 +23,7 @@ s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind
 def loop():
     while True: c,_=s.accept(); threading.Thread(target=client,args=(c,),daemon=True).start()
 threading.Thread(target=loop,daemon=True).start()
-p=subprocess.Popen([B,'--host','127.0.0.1','--port','8391','--scanner-port',str(s.getsockname()[1])],stderr=subprocess.DEVNULL); time.sleep(1)
+p=subprocess.Popen([B,'--host','127.0.0.1','--port','8391','--scanner-port',str(s.getsockname()[1]),'--no-advertise'],stderr=subprocess.DEVNULL); time.sleep(1)
 U='http://127.0.0.1:8391/eSCL/'
 def get(u):
     try:

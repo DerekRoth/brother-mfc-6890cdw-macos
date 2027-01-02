@@ -1,24 +1,21 @@
 #!/bin/sh
-# Start the service and create the printer. The printer itself does not have to be switched on.
+# Start the service. Like other drivers this does not add a printer: that is done in System Settings.
 [ "${3:-/}" = "/" ] || exit 0
 PATH=/usr/bin:/bin:/usr/sbin:/sbin
 PLIST=/Library/LaunchDaemons/local.mfc6890.driver.plist
-URI=ipp://localhost:8289/ipp/print
+LOCAL=ipp://localhost:8289/ipp/print
 launchctl enable system/local.mfc6890.driver
 for i in 1 2 3 4 5; do launchctl bootstrap system "$PLIST" && break; sleep 1; done
 launchctl print system/local.mfc6890.driver >/dev/null 2>&1 || { echo "The driver service could not be started."; exit 1; }
 i=0; until curl -s -o /dev/null http://localhost:8289/icon-48.png; do i=$((i+1)); [ $i -gt 30 ] && { echo "The driver service does not answer."; exit 1; }; sleep 1; done
 
-# Use our own queue if there is one (this also upgrades version 1 in place), otherwise a free name.
-Q=Brother_MFC_6890CDW; n=1
-while lpstat -v "$Q" >/dev/null 2>&1; do
-	lpstat -v "$Q" | grep -q "localhost:8289" && break
-	grep -q rastertomfc6890 "/etc/cups/ppd/$Q.ppd" 2>/dev/null && break
-	n=$((n+1)); Q=Brother_MFC_6890CDW_$n
+# Printers added by earlier versions pointed at the service itself and so never went offline. Keep them, with
+# their name and settings, but have them follow the announcement (see followPresence in main.swift).
+URI=$(/Library/Printers/MFC6890/mfc6890d --uri)
+for q in $(lpstat -e 2>/dev/null); do
+	if grep -q rastertomfc6890 "/etc/cups/ppd/$q.ppd" 2>/dev/null; then	# version 1: also replace its PPD
+		lpadmin -p "$q" -E -v "$LOCAL" -m everywhere || { echo "Could not upgrade printer $q"; continue; }
+	elif ! lpstat -v "$q" 2>/dev/null | grep -q "ipp://localhost:8289/"; then continue; fi
+	lpadmin -p "$q" -v "$URI" && echo "Upgraded printer $q"
 done
-i=0; until lpadmin -p "$Q" -E -v "$URI" -m everywhere -D "Brother MFC-6890CDW" -o printer-is-shared=false; do
-	i=$((i+1)); [ $i -ge 5 ] && { echo "The printer could not be added."; exit 1; }; sleep 2
-done
-cupsenable "$Q"; cupsaccept "$Q"
-echo "Added printer $Q"
 exit 0

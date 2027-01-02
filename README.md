@@ -9,9 +9,13 @@ Download the `.pkg` from [Releases](../../releases/latest) and open it. It is no
 System Settings > Privacy & Security, click **Open Anyway**, then open it again. Installing over version 1
 upgrades it in place.
 
-**You do not need to add the printer or scanner.** After installation, "Brother MFC-6890CDW" is already in
-System Settings > Printers & Scanners, and the scanner is in Image Capture. The entry macOS offers under
-Add Printer is the bare device, which has no driver: ignore it. The device is found automatically on the local network.
+> **2.1.0 is a pre-release that has not been tested with the real printer.** The link above gives 2.0.3, the last tested
+> version: it adds the printer by itself (skip the next step) but always shows it as online. 2.1.0 is under
+> [all releases](../../releases).
+
+From 2.1.0, add the printer like any other: switch it on, open System Settings > Printers & Scanners, click **Add Printer**
+and choose "Brother MFC-6890CDW" with **Use: AirPrint**. An entry without AirPrint is the bare device, which has no
+driver. The scanner appears in Image Capture by itself. A printer added by an earlier version of this driver is kept.
 
 To remove it, open `/Library/Printers/MFC6890/Uninstall.command`.
 
@@ -20,7 +24,8 @@ To remove it, open `/Library/Printers/MFC6890/Uninstall.command`.
 `mfc6890d` is a background service that makes the device look like a driverless printer (IPP Everywhere)
 and an AirScan scanner. macOS uses its built-in support for both, so there is no PPD or CUPS filter to
 become obsolete. The service runs as `nobody`, listens on this Mac only (localhost:8289) and is not
-announced on the network.
+announced on the network. It announces itself to this Mac (local-only Bonjour) only while the real device answers,
+so macOS shows the printer as offline when it is switched off, within about a minute.
 
 | Feature | Notes |
 |---|---|

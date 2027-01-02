@@ -1,3 +1,5 @@
-L'imprimante « Brother MFC-6890CDW » est disponible dans la fenêtre d'impression et le scanner apparaît dans Transfert d'images.
+Pour ajouter l'imprimante, allumez-la, puis ouvrez Réglages Système > Imprimantes et scanners, cliquez sur Ajouter une imprimante et choisissez « Brother MFC-6890CDW » (Utiliser : AirPrint). Si une version précédente de ce pilote l'avait déjà ajoutée, il n'y a rien à faire.
+
+Le scanner apparaît dans Transfert d'images lorsque l'appareil est allumé.
 
 Pour supprimer le pilote, ouvrez /Library/Printers/MFC6890/Uninstall.command.

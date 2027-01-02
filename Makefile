@@ -1,5 +1,5 @@
 # Universal (Apple silicon + Intel) build. "make pkg" creates the installer.
-VERSION = 2.0.3
+VERSION = 2.1.0
 MIN = 12.0
 ARCHS = arm64 x86_64
 SWIFT = src/main.swift src/Net.swift src/Device.swift src/Scan.swift src/Print.swift src/Papers.swift
@@ -35,6 +35,7 @@ build/hbptool: tests/hbptool.c $(C) $(HEAD)
 test: build/mfc6890d build/hbptool
 	python3 tests/fake_scanner.py
 	python3 tests/print_test.py
+	python3 tests/presence_test.py
 ifdef ORIGINAL_FILTER
 	set -e; for i in 0 1 2 3 4 5; do python3 tests/compare.py "$(ORIGINAL_FILTER)" "$(ORIGINAL_PPD)" build/hbptool $$i 6 & p="$$p $$!"; done; for x in $$p; do wait $$x; done
 endif

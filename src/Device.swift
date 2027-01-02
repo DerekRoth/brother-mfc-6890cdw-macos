@@ -57,6 +57,12 @@ final class Device {
         if Date().timeIntervalSince(at) > maxAge { cached = read(); at = Date() }
         return cached
     }
+    /// Whether the printer is switched on. Falls back to its print port for networks that block SNMP.
+    func reachable() -> Bool {
+        guard let h = host else { return false }
+        plock.lock(); let printing = !offline && printJobs.contains { $0.state == IPP_JSTATE_PROCESSING }; plock.unlock()
+        return status().online || printing || Sock.connect(h, printerPort) != nil      // the port takes one connection at a time
+    }
     private func read() -> Status {
         var s = Status()
         let oids = ["1.3.6.1.2.1.25.3.5.1.1.1", "1.3.6.1.2.1.25.3.5.1.2.1", "1.3.6.1.4.1.2435.2.3.9.4.2.1.5.5.8.0", "1.3.6.1.2.1.43.16.5.1.2.1.1"]
